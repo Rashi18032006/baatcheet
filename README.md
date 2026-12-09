@@ -6,6 +6,8 @@ Built with **React**, **Node.js (Express + Socket.IO)** and **PostgreSQL**.
 
 B.Tech CSE major project by **Rashi Khandelwal** and **Deshana Jain**, JECRC University, Jaipur (session 2026–27).
 
+**Try it live:** https://baatcheet-s30w.onrender.com (free hosting, so the first visit after a quiet spell takes about a minute to wake up)
+
 ![Chat screen](docs/screenshots/direct-chat.png)
 
 ## Features
