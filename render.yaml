@@ -1,0 +1,26 @@
+# Render Blueprint: creates the database and the web app together.
+# On render.com: New -> Blueprint -> pick this repo -> Apply.
+# Free plan notes: the app sleeps after 15 minutes without visitors (the next visit
+# takes about a minute), uploaded files are lost on restart, and the free database
+# expires 30 days after it is created.
+databases:
+  - name: baatcheet-db
+    plan: free
+    region: singapore
+    databaseName: baatcheet
+    user: baatcheet
+
+services:
+  - type: web
+    name: baatcheet
+    runtime: docker          # uses the project's Dockerfile
+    plan: free
+    region: singapore        # same region as the database
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL    # filled in by Render from the database above
+        fromDatabase:
+          name: baatcheet-db
+          property: connectionString
+      - key: JWT_SECRET      # Render generates a random 256-bit secret
+        generateValue: true
