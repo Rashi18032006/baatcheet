@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+.env
+server/uploads/*
+!server/uploads/.gitkeep
+e2e/shots/
+server/bench/results.json

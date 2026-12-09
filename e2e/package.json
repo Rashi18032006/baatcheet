@@ -1,0 +1,12 @@
+{
+  "name": "baatcheet-e2e",
+  "author": "Rashi Khandelwal, Deshana Jain",
+  "private": true,
+  "description": "Browser test: three users chatting through the real app.",
+  "scripts": {
+    "test": "node run.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

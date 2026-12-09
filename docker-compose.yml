@@ -1,0 +1,34 @@
+# One command to run everything:  docker compose up --build
+# Then open http://localhost:4000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: baatcheet
+      POSTGRES_PASSWORD: baatcheet
+      POSTGRES_DB: baatcheet
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U baatcheet"]
+      interval: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://baatcheet:baatcheet@db:5432/baatcheet
+      # Set JWT_SECRET (32+ random characters) in a .env file next to this one before deploying.
+      # If it is empty, the server picks a random secret each time it starts.
+      JWT_SECRET: ${JWT_SECRET:-}
+    ports:
+      - "4000:4000"
+    volumes:
+      - uploads:/app/server/uploads
+
+volumes:
+  db-data:
+  uploads:
